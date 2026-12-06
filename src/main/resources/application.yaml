@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/myapp_db
+    username: chupaYchups
+    password: 123
+    driver-class-name: org.postgresql.Driver
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-production-please-use-env-var-32bytes-min}
+    expiration-ms: 86400000
