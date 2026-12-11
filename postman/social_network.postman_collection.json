@@ -36,10 +36,12 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/user/register",
+					"raw": "http://localhost:8080/user/register",
+					"protocol": "http",
 					"host": [
-						"{{baseUrl}}"
+						"localhost"
 					],
+					"port": "8080",
 					"path": [
 						"user",
 						"register"
@@ -77,10 +79,12 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/login",
+					"raw": "http://localhost:8080/login",
+					"protocol": "http",
 					"host": [
-						"{{baseUrl}}"
+						"localhost"
 					],
+					"port": "8080",
 					"path": [
 						"login"
 					]
@@ -104,10 +108,12 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{baseUrl}}/user/get/{{userId}}",
+					"raw": "http://localhost:8080/user/get/{{userId}}",
+					"protocol": "http",
 					"host": [
-						"{{baseUrl}}"
+						"localhost"
 					],
+					"port": "8080",
 					"path": [
 						"user",
 						"get",
@@ -143,10 +149,6 @@
 		}
 	],
 	"variable": [
-		{
-			"key": "baseUrl",
-			"value": ""
-		},
 		{
 			"key": "token",
 			"value": ""
