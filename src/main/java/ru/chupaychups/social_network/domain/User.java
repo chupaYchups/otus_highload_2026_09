@@ -6,7 +6,7 @@ import java.time.LocalDate;
 @Data
 public class User {
     private Long id;
-    private String login;
+    private String login;          // не используется для входа, оставлено на будущее
     private String passwordHash;
     private String firstName;
     private String secondName;

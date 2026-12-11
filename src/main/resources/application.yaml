@@ -1,12 +1,15 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/myapp_db
-    username: chupaYchups
-    password: 123
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/myapp_db}
+    username: ${SPRING_DATASOURCE_USERNAME:chupaYchups}
+    password: ${SPRING_DATASOURCE_PASSWORD:123}
     driver-class-name: org.postgresql.Driver
   liquibase:
     enabled: true
     change-log: classpath:/db/changelog/db.changelog-master.yaml
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+
 app:
   jwt:
     secret: ${JWT_SECRET:change-me-in-production-please-use-env-var-32bytes-min}

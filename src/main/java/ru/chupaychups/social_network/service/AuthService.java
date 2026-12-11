@@ -19,7 +19,14 @@ public class AuthService {
     private final JwtService jwtService;
 
     public LoginResponse login(LoginRequest request) {
-        User user = userRepository.findByLogin(request.id())
+        Long id;
+        try {
+            id = Long.parseLong(request.id());
+        } catch (NumberFormatException e) {
+            throw new UserNotFoundException(request.id());
+        }
+
+        User user = userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException(request.id()));
 
         if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {

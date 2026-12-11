@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1796060928196-2
+      author: chupaychups
+      changes:
+        - addColumn:
+            tableName: SN_USER
+            columns:
+              - column:
+                  name: first_name
+                  type: varchar(255)
+              - column:
+                  name: second_name
+                  type: varchar(255)
+              - column:
+                  name: birthdate
+                  type: date
+              - column:
+                  name: biography
+                  type: text
+              - column:
+                  name: city
+                  type: varchar(255)
