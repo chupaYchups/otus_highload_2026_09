@@ -7,12 +7,14 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 import ru.chupaychups.social_network.domain.User;
+import ru.chupaychups.social_network.dto.UserResponse;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -58,5 +60,26 @@ public class UserRepository {
             return ps;
         }, keyHolder);
         return keyHolder.getKey().longValue();
+    }
+
+    public List<UserResponse> search(String firstNamePrefix, String secondNamePrefix) {
+        String sql = """
+                SELECT id, first_name, second_name, birthdate, biography, city
+                FROM sn_user
+                WHERE first_name LIKE ? AND second_name LIKE ?
+                ORDER BY id
+                """;
+
+        String firstNamePattern = firstNamePrefix + "%";
+        String secondNamePattern = secondNamePrefix + "%";
+
+        return jdbcTemplate.query(sql, (rs, rowNum) -> new UserResponse(
+                String.valueOf(rs.getLong("id")),
+                rs.getString("first_name"),
+                rs.getString("second_name"),
+                rs.getObject("birthdate", LocalDate.class),
+                rs.getString("biography"),
+                rs.getString("city")
+        ), firstNamePattern, secondNamePattern);
     }
 }

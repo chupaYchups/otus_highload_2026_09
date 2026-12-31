@@ -32,7 +32,7 @@ public class SecurityConfig {
             csrf(AbstractHttpConfigurer::disable).
             sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS)).
             authorizeHttpRequests(auth ->
-                auth.requestMatchers("/login", "/user/register").
+                auth.requestMatchers("/login", "/user/register", "/user/search").
                     permitAll().
                     anyRequest().
                     authenticated()

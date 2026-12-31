@@ -11,6 +11,8 @@ import ru.chupaychups.social_network.service.RegisterService;
 import ru.chupaychups.social_network.service.UserNotFoundException;
 import ru.chupaychups.social_network.service.UserService;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/user")
 @RequiredArgsConstructor
@@ -33,5 +35,13 @@ public class UserController {
             throw new UserNotFoundException(id);
         }
         return ResponseEntity.ok(userService.getById(userId));
+    }
+
+    @GetMapping("/search")
+    public List<UserResponse> search(
+            @RequestParam("first_name") String firstName,
+            @RequestParam("last_name") String lastName
+    ) {
+        return userService.search(firstName, lastName);
     }
 }

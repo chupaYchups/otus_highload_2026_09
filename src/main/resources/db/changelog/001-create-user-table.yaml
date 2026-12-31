@@ -18,5 +18,3 @@ databaseChangeLog:
               - column:
                   name: password_hash
                   type: varchar(255)
-                  constraints:
-                    nullable: false
